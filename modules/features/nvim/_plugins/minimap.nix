@@ -1,7 +1,6 @@
 {
-  vim.minimap = {
-    "minimap-vim".enable = false;
-  };
+  # codewindow was removed from nvf (no tree-sitter main support); mini.map replaces it.
+  vim.mini.map.enable = true;
 
   vim.keymaps = [
     {
@@ -9,7 +8,7 @@
       mode = "n";
       silent = true;
       lua = true;
-      action = "require('codewindow').open_minimap";
+      action = "function() require('mini.map').open() end";
       desc = "Minimap open";
     }
     {
@@ -17,7 +16,7 @@
       mode = "n";
       silent = true;
       lua = true;
-      action = "require('codewindow').close_minimap";
+      action = "function() require('mini.map').close() end";
       desc = "Minimap close";
     }
     {
@@ -25,7 +24,7 @@
       mode = "n";
       silent = true;
       lua = true;
-      action = "require('codewindow').toggle_minimap";
+      action = "function() require('mini.map').toggle() end";
       desc = "Minimap toggle";
     }
     {
@@ -33,7 +32,7 @@
       mode = "n";
       silent = true;
       lua = true;
-      action = "require('codewindow').toggle_focus";
+      action = "function() require('mini.map').toggle_focus() end";
       desc = "Minimap toggle focus";
     }
   ];
