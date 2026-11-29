@@ -17,6 +17,12 @@
         nixos = {
           expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.desktop.options";
         };
+        flake-parts = {
+          expr = "(builtins.getFlake (builtins.toString ./.)).debug.options";
+        };
+        flake-parts-persystem = {
+          expr = "(builtins.getFlake (builtins.toString ./.)).currentSystem.options";
+        };
         home_manager = {
           expr = "(builtins.getFlake (builtins.toString ./.)).homeConfigurations.\"boddah@desktop\".options";
         };

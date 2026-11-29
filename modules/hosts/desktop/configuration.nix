@@ -1,4 +1,4 @@
-{ self, ... }:
+{ self, inputs, ... }:
 let
   constants = import ../../_lib/constants.nix { };
 in
@@ -11,6 +11,7 @@ in
         self.nixosModules.fonts
         self.nixosModules.niri
         self.nixosModules.homeManager
+        inputs.nix-index-database.nixosModules.nix-index
       ];
 
       # Lix: use its package set for tools that link against the Nix libraries.
@@ -43,13 +44,29 @@ in
             "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
           ];
         };
-        gc = {
-          automatic = true;
-          dates = "weekly";
-          options = "--delete-older-than 14d";
-        };
         optimise.automatic = true;
       };
+
+      # nh: nicer rebuilds (`nh os switch .`) and garbage collection.
+      # programs.nh.clean replaces nix.gc (the two are mutually exclusive).
+      programs.nh = {
+        enable = true;
+        # flake = "/home/boddah/nix";  # set to your checkout to run `nh os switch` anywhere
+        clean = {
+          enable = true;
+          extraArgs = "--keep-since 14d --keep 5";
+        };
+      };
+
+      # direnv + nix-direnv: loads the devShell (nixd, statix, ...) per project.
+      programs.direnv = {
+        enable = true;
+        nix-direnv.enable = true;
+      };
+
+      # Prebuilt nix-index database: `nix-locate`, and `comma` (`, cowsay`).
+      programs.command-not-found.enable = false;
+      programs.nix-index-database.comma.enable = true;
 
       home-manager.users.boddah = self.homeModules.desktop;
       home-manager.backupFileExtension = "hm-backup";

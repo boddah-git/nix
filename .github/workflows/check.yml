@@ -12,5 +12,7 @@ jobs:
       - uses: cachix/install-nix-action@v31
       - name: Evaluate system (no build)
         run: nix build .#nixosConfigurations.desktop.config.system.build.toplevel --dry-run
-      - name: Format check
-        run: nix fmt -- --check .
+      - name: Format check (treefmt)
+        run: nix build .#checks.x86_64-linux.treefmt
+      - name: Validate niri config
+        run: nix build .#checks.x86_64-linux.niri
