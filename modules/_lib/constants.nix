@@ -3,7 +3,7 @@
   apps = {
     terminal = "kitty";
     browser = "firefox";
-    file-explorer = "dolphin";
+    file-explorer = "luciole";
     shell = "fish";
   };
 

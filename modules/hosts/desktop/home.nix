@@ -4,6 +4,7 @@
       self.homeModules.fonts
       self.homeModules.niri
       self.homeModules.noctalia
+      self.homeModules.luciole
       self.homeModules.kitty
       self.homeModules.fish
       self.homeModules.neovim
