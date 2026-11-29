@@ -10,7 +10,7 @@
       find = "fd";
       grep = "rg";
       nixup = "nix flake update nixpkgs --flake ~/nix";
-      nixswitch = "nh os switch -H desktop";
+      nixswitch = "nh os switch ~/nix -H desktop";
       nixgc = "nix-collect-garbage -d";
     };
 
