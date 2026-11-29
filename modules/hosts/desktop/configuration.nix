@@ -9,15 +9,27 @@
       self.nixosModules.homeManager
     ];
 
+    nixpkgs.overlays = [
+      (final: prev: {
+        inherit (prev.lixPackageSets.stable)
+          nixpkgs-review
+          nix-eval-jobs
+          nix-fast-build
+          colmena
+          ;
+      })
+    ];
+
+    nix.package = pkgs.lixPackageSets.stable.lix;
+
     home-manager.users.boddah = self.homeModules.desktop;
     home-manager.backupFileExtension = "hm-backup";
 
-    nix.settings.experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-
     nix.settings = {
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
       trusted-users = [
         "root"
         "boddah"
@@ -73,7 +85,7 @@
 
     # Enable the KDE Plasma Desktop Environment.
     services.displayManager.sddm.enable = true;
-    services.desktopManager.plasma6.enable = true;
+    # services.desktopManager.plasma6.enable = true;
 
     # Configure keymap in X11
     services.xserver.xkb = {

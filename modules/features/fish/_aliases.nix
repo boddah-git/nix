@@ -15,7 +15,7 @@
 
     shellAbbrs = {
       gc = "git commit";
-      nixpac = "nix-shell -p";
+      nixtry = "nix-shell -p";
     };
   };
 }
