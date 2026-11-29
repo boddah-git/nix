@@ -4,7 +4,7 @@
 }:
 {
   binds = {
-    "Mod+Shift+Return".spawn-sh = "${lib.getExe self'.packages.noctalia} msg panel-toggle launcher";
+    "Mod+Ctrl+Return".spawn-sh = "${lib.getExe self'.packages.noctalia} msg panel-toggle launcher";
     "Mod+Backspace".spawn-sh = "${lib.getExe self'.packages.noctalia} msg panel-toggle session";
 
     "XF86AudioRaiseVolume".spawn-sh = "${lib.getExe self'.packages.noctalia} msg volume-up";

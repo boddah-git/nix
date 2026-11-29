@@ -4,6 +4,7 @@
       ./_aliases.nix
       ./_behavior.nix
       ./_plugins/tide.nix
+      ./_fastfetch.nix
       # ./_prompt.nix
     ];
 
@@ -18,7 +19,6 @@
       tree
       wl-clipboard
       btop
-      fastfetch
       gh
       lazygit
     ];
