@@ -1,13 +1,13 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.niri = { pkgs, lib, ... }: {
+  flake.nixosModules.niri = { pkgs, ... }: {
     programs.niri = {
       enable = true;
       package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
     };
   };
 
-  flake.homeModules.niri = { pkgs, lib, ... }: {
+  flake.homeModules.niri = { pkgs, ... }: {
     home.packages = [
       self.packages.${pkgs.stdenv.hostPlatform.system}.niri
     ];
@@ -18,11 +18,11 @@
       pkgs,
       lib,
       self',
-      constants,
       ...
     }:
 
     let
+      constants = import ../../_lib/constants.nix { };
       fragments = [
         (import ./_input.nix { inherit constants; })
         (import ./_layout.nix { })

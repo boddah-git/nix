@@ -1,6 +1,6 @@
-{ self, inputs, ... }: {
+{ ... }: {
 
-  flake.homeModules.kitty = { pkgs, lib, ... }: {
+  flake.homeModules.kitty = { ... }: {
     imports = [
       ./_appearance.nix
       ./_behavior.nix

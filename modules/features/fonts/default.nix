@@ -1,4 +1,4 @@
-{ self, inputs, ... }: {
+{ ... }: {
 
   # System-wide: needed so fonts are available even before home-manager
   # activates (e.g. SDDM greeter, other users, TTY).

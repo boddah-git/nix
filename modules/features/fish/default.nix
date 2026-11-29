@@ -1,22 +1,11 @@
-{ self, inputs, ... }: {
-  flake.homeModules.fish = { pkgs, lib, ... }: {
+{ ... }: {
+  flake.homeModules.fish = { pkgs, ... }: {
     imports = [
       ./_aliases.nix
       ./_behavior.nix
+      ./_plugins/tide.nix
       # ./_prompt.nix
-    ]
-    ++ (
-      # Auto-discover every plugin file in ./_plugins safely
-      let
-        pluginDir = ./_plugins;
-      in
-      if builtins.pathExists pluginDir then
-        map (n: import (pluginDir + "/${n}")) (
-          lib.filter (n: lib.hasSuffix ".nix" n) (builtins.attrNames (builtins.readDir pluginDir))
-        )
-      else
-        [ ]
-    );
+    ];
 
     # Base configuration for fish
     programs.fish.enable = true;

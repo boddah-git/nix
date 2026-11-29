@@ -18,7 +18,7 @@
           expr = "(builtins.getFlake (builtins.toString ./.)).nixosConfigurations.desktop.options";
         };
         home_manager = {
-          expr = "(builtins.getFlake (builtins.toString ./.)).homeConfigurations.\"desktop\".options";
+          expr = "(builtins.getFlake (builtins.toString ./.)).homeConfigurations.\"boddah@desktop\".options";
         };
       };
     };
