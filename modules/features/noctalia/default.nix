@@ -1,10 +1,4 @@
 { self, inputs, ... }: {
-  flake.nixosModules.noctalia = { pkgs, ... }: {
-    environment.systemPackages = [
-      inputs.noctalia.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
-  };
-
   flake.homeModules.noctalia = { pkgs, ... }: {
     home.packages = [ self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia ];
 
