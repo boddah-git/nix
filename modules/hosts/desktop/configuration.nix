@@ -51,7 +51,7 @@ in
       # programs.nh.clean replaces nix.gc (the two are mutually exclusive).
       programs.nh = {
         enable = true;
-        # flake = "/home/boddah/nix";  # set to your checkout to run `nh os switch` anywhere
+        flake = "/home/boddah/nix"; # set to your checkout to run `nh os switch` anywhere
         clean = {
           enable = true;
           extraArgs = "--keep-since 14d --keep 5";

@@ -9,7 +9,8 @@
       cat = "bat";
       find = "fd";
       grep = "rg";
-      nixup = "sudo nixos-rebuild switch --flake ~/nix#desktop";
+      nixup = "nix flake update nixpkgs --flake ~/nix";
+      nixswitch = "nh os switch -H desktop";
       nixgc = "nix-collect-garbage -d";
     };
 
